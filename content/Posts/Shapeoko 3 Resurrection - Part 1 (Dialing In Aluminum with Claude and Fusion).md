@@ -15,13 +15,23 @@ math: true
 
 ---
 ## Intro
-When I upgraded my Shapeoko 3 to the XXL, the original Standard-size frame didn't go anywhere. It's been sitting on a shelf, waiting for a second life. This is the start of that resurrection: a linear-rail conversion based on DanStory's HG15 carriage plates, plus an aluminum fixture-plate bed to replace the MDF wasteboard. Every one of those parts is aluminum, and every one of them will be cut on the XXL.
+When I upgraded my [Shapeoko 3](https://carbide3d.com/shapeoko/) (a hobby CNC router: a computer-controlled spinning cutter that carves parts out of a block of material) to the larger XXL size, the original Standard-size frame didn't go anywhere. It's been sitting on a shelf, waiting for a second life. This is the start of that resurrection: a linear-rail conversion based on DanStory's HG15 carriage plates, plus an aluminum fixture-plate bed to replace the MDF wasteboard. Every one of those parts is aluminum, and every one of them will be cut on the XXL.
 
 The catch? I've cut plenty of wood, plastic, and MDF on the Shapeoko, but aluminum on a belt-driven machine with a DeWalt trim router is a different animal. Too timid and you rub and smear the material; too aggressive and you weld chips to the endmill, stall the router, or pop the part loose.
 
-So I tried something new. I paired Claude (running in Claude Code) with the Autodesk Fusion MCP connector, which lets Claude read and drive Fusion directly: build CAD, write CAM, generate toolpaths, and post G-code. The goal: turn a pile of YouTube videos, forum threads, and STEP files into a cutting recipe and a dial-in coupon I could actually trust.
+So I tried something new. I paired Claude (running in [Claude Code](https://claude.com/claude-code)) with the Autodesk Fusion MCP connector, which lets Claude read and drive [Fusion](https://www.autodesk.com/products/fusion-360/overview), Autodesk's 3D design and machining software, directly: build CAD, write CAM, generate toolpaths, and post G-code. If you want to try it yourself, Autodesk has a [setup guide for Claude and Fusion](https://www.autodesk.com/campaigns/fusion-360/claude-fusion). The goal: turn a pile of YouTube videos, forum threads, and STEP files into a cutting recipe and a dial-in coupon I could actually trust.
 
 It worked better than I expected. It also needed more steering than I expected. This post covers both.
+
+> [!info]- New to CNC? A quick glossary
+> - **CNC router**: a machine that moves a spinning cutter along X, Y, and Z to carve a part. The Shapeoko is a popular hobby-grade one.
+> - **Endmill**: the cutting bit. "Single-flute" means it has one cutting edge.
+> - **CAD / CAM**: CAD is designing the part in 3D; CAM is planning how the machine will cut it.
+> - **Toolpath**: the route the cutter follows. **G-code** is that route written as instructions the machine runs.
+> - **Feeds and speeds**: how fast the cutter moves (feed) and spins (speed). Get them wrong in aluminum and the bit clogs, chatters, or breaks.
+> - **Chip load**: how thick a chip each cutting edge takes per revolution. It's the number everything else is tuned around.
+> - **Dial-in coupon**: a sacrificial test part with small features that each test one setting.
+> - **MCP**: Model Context Protocol, an open standard that lets an AI assistant use other software, here Fusion, through a "connector."
 
 ![[shapeoko-al-coupon-model-iso.png]]
 *The finished dial-in coupon as modeled in Fusion: facing zones, adaptive notches, a boss in a recess, a row of helical bores, and a cutout channel*
@@ -160,3 +170,5 @@ Have you tried using AI for feeds and speeds or CAM? I'd love to hear where it h
 5. [Shapeoko 3 Linear Rail Carriage Plates - DanStory (Thingiverse)](https://www.thingiverse.com/thing:4183138)
 6. [Shapeoko on the Rails - Carbide 3D Community build thread](https://community.carbide3d.com/t/shapeoko-on-the-rails/19515)
 7. [Claude Code](https://claude.com/claude-code)
+8. [Claude + Fusion: setting up the Fusion MCP connector - Autodesk](https://www.autodesk.com/campaigns/fusion-360/claude-fusion)
+9. [Model Context Protocol](https://modelcontextprotocol.io/)
