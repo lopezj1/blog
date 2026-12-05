@@ -1,11 +1,22 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import { SimpleSlug } from "./quartz/util/path"
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
   afterBody: [
+    // Post list on the landing page (the Explorer sidebar is hidden on mobile)
+    Component.HomeOnly(
+      Component.RecentNotes({
+        title: "Latest posts",
+        limit: 10,
+        linkToMore: "Posts/" as SimpleSlug,
+        showTags: true,
+        filter: (f) => !!f.slug?.startsWith("Posts/") && f.slug !== "Posts/index",
+      }),
+    ),
     // Self-hosted on the homelab (~/docker/remark42), published via Cloudflare Tunnel.
     // Previously giscus (repo lopezj1/blog, category Announcements).
     Component.Remark42({
