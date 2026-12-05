@@ -20,3 +20,4 @@
 # Re-ignore build artifacts
 node_modules/
 public/
+quartz/.quartz-cache/

@@ -6,20 +6,13 @@ export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
   afterBody: [
-  	Component.Comments({
-    	provider: 'giscus',
-    	options: {
-    	  // from data-repo
-    	  repo: 'lopezj1/blog',
-    	  // from data-repo-id
-    	  repoId: 'R_kgDONdZcxg',
-    	  // from data-category
-    	  category: 'Announcements',
-    	  // from data-category-id
-    	  categoryId: 'DIC_kwDONdZcxs4ClNtR',
-    	}
-  	}),
-	],
+    // Self-hosted on the homelab (~/docker/remark42), published via Cloudflare Tunnel.
+    // Previously giscus (repo lopezj1/blog, category Announcements).
+    Component.Remark42({
+      host: "https://comments.joshuailopez.com",
+      siteId: "blog",
+    }),
+  ],
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/jackyzha0/quartz",
